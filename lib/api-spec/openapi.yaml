@@ -3,13 +3,25 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Smart Manufacturing Quality Control System API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: dashboard
+    description: Dashboard statistics
+  - name: upload
+    description: Image upload and quality inspection
+  - name: batch
+    description: Batch tracking
+  - name: reports
+    description: Report generation
+  - name: chat
+    description: AI chat interface
+  - name: alerts
+    description: System alerts and notifications
 paths:
   /healthz:
     get:
@@ -24,6 +36,141 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /dashboard:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get dashboard statistics
+      description: Returns summary statistics for the dashboard
+      responses:
+        "200":
+          description: Dashboard stats returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /dashboard/chart-data:
+    get:
+      operationId: getDashboardChartData
+      tags: [dashboard]
+      summary: Get chart data for dashboard
+      description: Returns time-series data for charts
+      responses:
+        "200":
+          description: Chart data returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChartData"
+
+  /upload:
+    post:
+      operationId: uploadImage
+      tags: [upload]
+      summary: Upload image for quality inspection
+      description: Accepts an image upload and returns a placeholder quality inspection result. AI integration point.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadRequest"
+      responses:
+        "200":
+          description: Upload processed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadResult"
+
+  /batch:
+    get:
+      operationId: getBatches
+      tags: [batch]
+      summary: Get all batches
+      description: Returns list of all production batches
+      responses:
+        "200":
+          description: Batch list returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BatchList"
+    post:
+      operationId: createBatch
+      tags: [batch]
+      summary: Create a new batch
+      description: Creates a new production batch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBatchRequest"
+      responses:
+        "201":
+          description: Batch created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Batch"
+
+  /report:
+    post:
+      operationId: generateReport
+      tags: [reports]
+      summary: Generate a quality control report
+      description: Generates a placeholder quality control report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportRequest"
+      responses:
+        "200":
+          description: Report generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+
+  /chat:
+    post:
+      operationId: sendChatMessage
+      tags: [chat]
+      summary: Send a chat message
+      description: Sends a message to the AI assistant and returns a dummy reply. AI integration point.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatMessage"
+      responses:
+        "200":
+          description: Reply received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatReply"
+
+  /alerts:
+    get:
+      operationId: getAlerts
+      tags: [alerts]
+      summary: Get system alerts
+      description: Returns list of system alerts and notifications
+      responses:
+        "200":
+          description: Alerts returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AlertList"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +181,257 @@ components:
       required:
         - status
 
+    DashboardStats:
+      type: object
+      properties:
+        totalProducts:
+          type: integer
+        defects:
+          type: integer
+        batches:
+          type: integer
+        alerts:
+          type: integer
+        defectRate:
+          type: number
+        passRate:
+          type: number
+      required:
+        - totalProducts
+        - defects
+        - batches
+        - alerts
+        - defectRate
+        - passRate
+
+    ChartDataPoint:
+      type: object
+      properties:
+        label:
+          type: string
+        passed:
+          type: integer
+        defects:
+          type: integer
+      required:
+        - label
+        - passed
+        - defects
+
+    ChartData:
+      type: object
+      properties:
+        weekly:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartDataPoint"
+        defectsByType:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              count:
+                type: integer
+            required:
+              - name
+              - count
+      required:
+        - weekly
+        - defectsByType
+
+    UploadRequest:
+      type: object
+      properties:
+        filename:
+          type: string
+        imageData:
+          type: string
+      required:
+        - filename
+
+    UploadResult:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pass, fail, pending]
+        confidence:
+          type: number
+        message:
+          type: string
+        defectsFound:
+          type: array
+          items:
+            type: string
+      required:
+        - status
+        - confidence
+        - message
+        - defectsFound
+
+    Batch:
+      type: object
+      properties:
+        id:
+          type: string
+        batchId:
+          type: string
+        numberOfItems:
+          type: integer
+        status:
+          type: string
+          enum: [processing, completed, failed, pending]
+        createdAt:
+          type: string
+        defects:
+          type: integer
+        passRate:
+          type: number
+      required:
+        - id
+        - batchId
+        - numberOfItems
+        - status
+        - createdAt
+        - defects
+        - passRate
+
+    BatchList:
+      type: object
+      properties:
+        batches:
+          type: array
+          items:
+            $ref: "#/components/schemas/Batch"
+        total:
+          type: integer
+      required:
+        - batches
+        - total
+
+    CreateBatchRequest:
+      type: object
+      properties:
+        numberOfItems:
+          type: integer
+        productLine:
+          type: string
+      required:
+        - numberOfItems
+
+    ReportRequest:
+      type: object
+      properties:
+        startDate:
+          type: string
+        endDate:
+          type: string
+        type:
+          type: string
+          enum: [summary, detailed, defect-analysis]
+      required:
+        - type
+
+    ReportEntry:
+      type: object
+      properties:
+        metric:
+          type: string
+        value:
+          type: string
+      required:
+        - metric
+        - value
+
+    Report:
+      type: object
+      properties:
+        id:
+          type: string
+        generatedAt:
+          type: string
+        type:
+          type: string
+        title:
+          type: string
+        summary:
+          type: string
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReportEntry"
+        message:
+          type: string
+      required:
+        - id
+        - generatedAt
+        - type
+        - title
+        - summary
+        - entries
+        - message
+
+    ChatMessage:
+      type: object
+      properties:
+        message:
+          type: string
+        role:
+          type: string
+          enum: [user]
+      required:
+        - message
+
+    ChatReply:
+      type: object
+      properties:
+        reply:
+          type: string
+        role:
+          type: string
+          enum: [assistant]
+        timestamp:
+          type: string
+      required:
+        - reply
+        - role
+        - timestamp
+
+    Alert:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [warning, error, info, success]
+        title:
+          type: string
+        message:
+          type: string
+        timestamp:
+          type: string
+        read:
+          type: boolean
+      required:
+        - id
+        - type
+        - title
+        - message
+        - timestamp
+        - read
+
+    AlertList:
+      type: object
+      properties:
+        alerts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Alert"
+        unreadCount:
+          type: integer
+      required:
+        - alerts
+        - unreadCount

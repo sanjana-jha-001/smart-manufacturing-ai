@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Smart Manufacturing Quality Control"
+version = "1.0.0"
+id = "artifacts/qc-dashboard"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26266
+
+[services.development]
+run = "pnpm --filter @workspace/qc-dashboard run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/qc-dashboard", "run", "build" ]
+publicDir = "artifacts/qc-dashboard/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26266"
+BASE_PATH = "/"
