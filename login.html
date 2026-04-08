@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login - Smart AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+<div class="login-box">
+  <h2>🏭 Smart Manufacturing AI</h2>
+
+  <h3 id="formTitle">Sign In</h3>
+
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="handleAuth()">Continue</button>
+
+  <p id="loginError"></p>
+
+  <p id="toggleText">
+    Don't have an account?
+    <span onclick="toggleForm()">Sign Up</span>
+  </p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

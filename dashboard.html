@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Manufacturing AI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>🏭 AI Hub</h2>
+    <a href="#">Dashboard</a>
+    <a href="#">Defect Detection</a>
+    <a href="#">Batch Info</a>
+    <a href="#">Reports</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <h1>📊 Smart Dashboard</h1>
+
+    <!-- Cards -->
+    <div class="cards">
+      <div class="card">Total Products<br><b>1200</b></div>
+      <div class="card">Defects<br><b>45</b></div>
+      <div class="card">Defect Rate<br><b>3.7%</b></div>
+      <div class="card">Machine Health<br><b>⚠ Medium</b></div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-box">
+      <canvas id="myChart"></canvas>
+    </div>
+
+    <!-- Upload Section -->
+    <div class="upload">
+      <h2>🔍 Defect Detection</h2>
+      <input type="file" id="fileInput">
+      <button onclick="checkQuality()">Analyze</button>
+      <p id="result"></p>
+    </div>
+
+  </div>
+
+  <!-- Chatbot -->
+  <div class="chatbot">
+    <h3>🤖 AI Assistant</h3>
+    <div id="chatBox"></div>
+    <input type="text" id="chatInput" placeholder="Ask something...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
